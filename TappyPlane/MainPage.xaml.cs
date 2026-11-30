@@ -54,7 +54,8 @@ namespace TappyPlane
             {
                 GameOver();
             }
-            else if(plane.Bounds.IntersectsWith(rocks.TopBounds) || plane.Bounds.IntersectsWith(rocks.BottomBounds))
+            else if(plane.HitBox.IntersectsWith(rocks.TopHitBox)
+                   || plane.HitBox.IntersectsWith(rocks.BottomHitBox))
             {
                 GameOver();
             }

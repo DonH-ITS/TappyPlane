@@ -47,6 +47,18 @@ namespace TappyPlane
             get { return new Rect(X, GapTop + GapSize, Width, RockHeight); }
         }
 
+        // The rocks taper to a point, so the collision rectangles are narrower than the
+        // images and are also cut back at the pointed end.
+        public Rect TopHitBox
+        {
+            get { return new Rect(X + 15, GapTop - RockHeight, Width - 30, RockHeight - 20); }
+        }
+
+        public Rect BottomHitBox
+        {
+            get { return new Rect(X + 15, GapTop + GapSize + 20, Width - 30, RockHeight - 20); }
+        }
+
         // Moves the rocks to the left. Should be called every frame.
         public void Update() {
             X -= Speed;

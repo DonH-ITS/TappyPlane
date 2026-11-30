@@ -36,12 +36,13 @@ namespace TappyPlane
 
         // Makes the plane jump upwards.
         public void Flap() {
-
+            Velocity = flapStrength;
         }
 
         // Applies gravity and moves the plane. Should be called every frame.
         public void Update() {
-
+            Velocity += gravity;
+            Y += Velocity;
         }
 
         // Puts the plane back at its starting position.

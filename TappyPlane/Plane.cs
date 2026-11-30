@@ -55,11 +55,6 @@ namespace TappyPlane
                 Y = 0;
                 Velocity = 0;
             }
-            else if(Y > maxHeight)
-            {
-                Y = maxHeight;
-                Velocity = 0;
-            };
         }
 
         // Puts the plane back at its starting position.

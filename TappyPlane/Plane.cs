@@ -1,0 +1,54 @@
+namespace TappyPlane
+{
+    public class Plane
+    {
+        public double X { get; private set; }
+        public double Y { get; private set; }
+        public double Width { get; private set; } = 60;
+        public double Height { get; private set; } = 50;
+        public double Velocity { get; private set; } = 0;
+        public Image Visual { get; private set; }
+
+        private double startY;
+        private double gravity = 0.6;
+        private double flapStrength = -9;
+
+        public Plane(double x, double y) {
+            X = x;
+            Y = y;
+            startY = y;
+
+            Visual = new Image
+            {
+                Source = "plane.png",
+                WidthRequest = Width,
+                HeightRequest = Height,
+                ZIndex = 3,
+                InputTransparent = true
+            };
+        }
+
+        // The area the plane covers on the board.
+        public Rect Bounds
+        {
+            get { return new Rect(X, Y, Width, Height); }
+        }
+
+        // Makes the plane jump upwards.
+        public void Flap() {
+
+        }
+
+        // Applies gravity and moves the plane. Should be called every frame.
+        public void Update() {
+
+        }
+
+        // Puts the plane back at its starting position.
+        public void Reset() {
+            Y = startY;
+            Velocity = 0;
+            Visual.Rotation = 0;
+        }
+    }
+}

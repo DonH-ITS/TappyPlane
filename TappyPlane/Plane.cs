@@ -12,6 +12,8 @@ namespace TappyPlane
         private double startY;
         private double gravity = 0.6;
         private double flapStrength = -9;
+        private double maxFallSpeed = 10;
+        private double maxHeight; // The plane can't go below the ground.
 
         public Plane(double x, double y) {
             X = x;
@@ -26,6 +28,7 @@ namespace TappyPlane
                 ZIndex = 3,
                 InputTransparent = true
             };
+            maxHeight = 529 - Height;
         }
 
         // The area the plane covers on the board.
@@ -42,7 +45,21 @@ namespace TappyPlane
         // Applies gravity and moves the plane. Should be called every frame.
         public void Update() {
             Velocity += gravity;
+            if(Velocity > maxFallSpeed)
+            {
+                Velocity = maxFallSpeed;
+            }
             Y += Velocity;
+            if(Y < 0)
+            {
+                Y = 0;
+                Velocity = 0;
+            }
+            else if(Y > maxHeight)
+            {
+                Y = maxHeight;
+                Velocity = 0;
+            };
         }
 
         // Puts the plane back at its starting position.

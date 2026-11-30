@@ -1,3 +1,5 @@
+using Plugin.Maui.Audio;
+
 namespace TappyPlane
 {
     public partial class MainPage : ContentPage
@@ -8,6 +10,7 @@ namespace TappyPlane
         private Plane plane;
         private RockPair rocks;
         private IDispatcherTimer gameTimer;
+        private IAudioPlayer? flap, scored, hit;
 
         private int score = 0;
         private bool isGameRunning = false;
@@ -25,6 +28,7 @@ namespace TappyPlane
             GameArea.Children.Add(plane.Visual);
             UpdatePlaneVisual();
             UpdateRockVisuals();
+            
 
             // Game loop timer (50 frames per second)
             gameTimer = Dispatcher.CreateTimer();
@@ -52,6 +56,7 @@ namespace TappyPlane
             }
             else if (!rocks.Scored && plane.X > rocks.X + rocks.Width)
             {
+                scored?.Play();
                 rocks.Scored = true;
                 ++score;
                 ScoreLabel.Text = $"Score: {score}";
@@ -68,6 +73,7 @@ namespace TappyPlane
             }
             else if (!isGameOver)
             {
+                flap?.Play();
                 plane.Flap();
             }
         }
@@ -83,6 +89,7 @@ namespace TappyPlane
 
         private void GameOver() {
             // Stop the game and show the game over message.
+            hit?.Play();
             gameTimer?.Stop();
             isGameOver = true;
             isGameRunning = false;
@@ -115,6 +122,15 @@ namespace TappyPlane
         protected override void OnDisappearing() {
             base.OnDisappearing();
             gameTimer?.Stop();
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            await Task.Delay(50);
+            flap = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("flap.mp3"));
+            scored = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("score.mp3"));
+            hit = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("hit.mp3"));
         }
     }
 }

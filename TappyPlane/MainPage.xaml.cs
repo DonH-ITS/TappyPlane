@@ -75,6 +75,7 @@ namespace TappyPlane
 
         private void StartGame() {
             // Start the timer so the game begins.
+            RestartGame();
             gameTimer?.Start();
             isGameRunning = true;
             MessageLabel.IsVisible = false;
@@ -91,6 +92,13 @@ namespace TappyPlane
 
         private void RestartGame() {
             // Reset everything ready for another game.
+            plane.Reset();
+            rocks.Reset(BoardWidth);
+            score = 0;
+            ScoreLabel.Text = $"Score: {score}";
+            UpdatePlaneVisual();
+            UpdateRockVisuals();
+            isGameOver = false;
         }
 
         // Moves the plane's image to where the plane is.

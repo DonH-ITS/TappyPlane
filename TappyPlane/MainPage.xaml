@@ -37,7 +37,7 @@
             <Image x:Name="BackG2" Source="background.png"
            Aspect="AspectFill"
            InputTransparent="True"
-           AbsoluteLayout.LayoutBounds="350,0,1,1"
+           AbsoluteLayout.LayoutBounds="0,0,1,1"
            AbsoluteLayout.LayoutFlags="All" />  
 
             <!-- Ground (ZIndex keeps it in front of the rocks) -->

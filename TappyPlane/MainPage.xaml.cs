@@ -108,6 +108,10 @@ namespace TappyPlane
             rocks.Reset(BoardWidth);
             score = 0;
             ScoreLabel.Text = $"Score: {score}";
+            backOffset = 0;
+            groundOffset = 0;
+            UpdateRockVisuals();
+            UpdateBackGroundVisuals();
             UpdatePlaneVisual();
             UpdateRockVisuals();
             isGameOver = false;
@@ -145,7 +149,7 @@ namespace TappyPlane
                 backOffset += BoardWidth;
             }
             BackG1.TranslationX = backOffset;
-            BackG2.TranslationX = backOffset;
+            BackG2.TranslationX = backOffset+BoardWidth;
 
 
         }

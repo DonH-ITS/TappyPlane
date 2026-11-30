@@ -36,6 +36,13 @@ namespace TappyPlane
             // Game logic will be added here.
             plane.Update();
             UpdatePlaneVisual();
+            rocks.Update();
+            if (rocks.IsOffScreen())
+            {
+                rocks.Reset(BoardWidth);
+            }
+            UpdateRockVisuals();
+            
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e)

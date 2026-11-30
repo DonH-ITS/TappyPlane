@@ -16,6 +16,8 @@ namespace TappyPlane
         private bool isGameRunning = false;
         private bool isGameOver = false;
         private DateTime gameOverTime;
+        private double groundOffset = 0;
+        private double backOffset = 0;
 
         public MainPage() {
             InitializeComponent();
@@ -46,7 +48,9 @@ namespace TappyPlane
                 rocks.Reset(BoardWidth);
             }
             UpdateRockVisuals();
-            if(plane.Y + plane.Height >= GroundTop)
+            UpdateGroundVisuals();
+            UpdateBackGroundVisuals();
+            if (plane.Y + plane.Height >= GroundTop)
             {
                 GameOver();
             }
@@ -87,14 +91,15 @@ namespace TappyPlane
             MessageLabel.IsVisible = false;
         }
 
-        private void GameOver() {
+        private async void GameOver() {
             // Stop the game and show the game over message.
             hit?.Play();
             gameTimer?.Stop();
             isGameOver = true;
-            isGameRunning = false;
             MessageLabel.Text = "Game Over! Tap to restart.";
             MessageLabel.IsVisible = true;
+            await Task.Delay(1000);
+            isGameRunning = false;
         }
 
         private void RestartGame() {
@@ -118,6 +123,33 @@ namespace TappyPlane
             AbsoluteLayout.SetLayoutBounds(rocks.TopVisual, rocks.TopBounds);
             AbsoluteLayout.SetLayoutBounds(rocks.BottomVisual, rocks.BottomBounds);
         }
+
+        private void UpdateGroundVisuals()
+        {
+            groundOffset -= rocks.Speed;
+            if (groundOffset <= -BoardWidth)
+            {
+                groundOffset += BoardWidth;
+            }
+            Ground1.TranslationX = groundOffset;
+            Ground2.TranslationX = groundOffset;
+
+
+        }
+
+        private void UpdateBackGroundVisuals()
+        {
+            backOffset -= rocks.Speed/2;
+            if (backOffset <= -BoardWidth)
+            {
+                backOffset += BoardWidth;
+            }
+            BackG1.TranslationX = backOffset;
+            BackG2.TranslationX = backOffset;
+
+
+        }
+
 
         protected override void OnDisappearing() {
             base.OnDisappearing();

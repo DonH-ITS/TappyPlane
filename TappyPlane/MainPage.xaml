@@ -28,19 +28,31 @@
             </AbsoluteLayout.GestureRecognizers>
 
             <!-- Background -->
-            <Image Source="background.png"
+            <Image x:Name="BackG1" Source="background.png"
                    Aspect="AspectFill"
                    InputTransparent="True"
                    AbsoluteLayout.LayoutBounds="0,0,1,1"
                    AbsoluteLayout.LayoutFlags="All" />
 
+            <Image x:Name="BackG2" Source="background.png"
+           Aspect="AspectFill"
+           InputTransparent="True"
+           AbsoluteLayout.LayoutBounds="350,0,1,1"
+           AbsoluteLayout.LayoutFlags="All" />  
+
             <!-- Ground (ZIndex keeps it in front of the rocks) -->
-            <Image Source="grounddirt.png"
+            <Image x:Name="Ground1" Source="grounddirt.png"
                    Aspect="Fill"
                    ZIndex="2"
                    InputTransparent="True"
                    AbsoluteLayout.LayoutBounds="0,529,350,71"
                    AbsoluteLayout.LayoutFlags="None" />
+            <Image x:Name="Ground2" Source="grounddirt.png"
+                   Aspect="Fill"
+                   ZIndex="2"
+                   InputTransparent="True"
+                   AbsoluteLayout.LayoutBounds="350,529,350,71"
+                   AbsoluteLayout.LayoutFlags="None" /> 
 
             <!-- Instructions / game over message -->
             <Label x:Name="MessageLabel"

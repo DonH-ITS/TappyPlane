@@ -55,6 +55,7 @@ namespace TappyPlane
                 Y = 0;
                 Velocity = 0;
             }
+            Visual.Rotation = Math.Clamp(Velocity * 4, -25, 60);
         }
 
         // Puts the plane back at its starting position.

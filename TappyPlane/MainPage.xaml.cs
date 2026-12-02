@@ -5,7 +5,7 @@ namespace TappyPlane
         private const double BoardWidth = 350;
         private const double GroundTop = 529;
 
-        private Plane plan;
+        private Plane plane;
         private RockPair rocks;
         private IDispatcherTimer gameTimer;
 
@@ -20,7 +20,7 @@ namespace TappyPlane
             // Create the plane and rocks and put them on the board
             plane = new Plane(65, 250);
             rocks = new RockPair(BoardWidth - 110);
-            GameArea.Children.Add(rocks.TopVisual);
+            GameArea.Add(rocks.TopVisual);
             GameArea.Children.Add(rocks.BottomVisual);
             GameArea.Children.Add(plane.Visual);
             UpdatePlaneVisual();
@@ -34,14 +34,26 @@ namespace TappyPlane
 
         private void GameTimer_Tick(object sender, EventArgs e) {
             // Game logic will be added here.
+            plane.Update();
+            UpdatePlaneVisual();
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e) {
             // Start the game, flap, or restart after a game over.
+            if (!isGameRunning)
+                StartGame();
+            else if (!isGameOver)
+                plane.Flap();
         }
 
         private void StartGame() {
             // Start the timer so the game begins.
+            gameTimer?.Start();
+            MessageLabel.IsVisible = false;
+            score = 0;
+            ScoreLabel.Text = $"Score: {score}";
+            isGameRunning = true;
+            isGameOver = false;
         }
 
         private void GameOver() {

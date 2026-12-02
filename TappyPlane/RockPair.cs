@@ -84,6 +84,7 @@ namespace TappyPlane
         public void Reset(double x) {
             X = x;
             GapTop = random.Next(90, 280);
+            Scored = false;
         }
 
         // Checks if the rocks have completely left the board on the left.

@@ -39,8 +39,18 @@ namespace TappyPlane
             rocks.Update();
             UpdateRockVisuals();
             if (rocks.IsOffScreen())
+            {
                 rocks.Reset(BoardWidth);
-            if(plane.Bounds.IntersectsWith(rocks.TopBounds) || plane.Bounds.IntersectsWith(rocks.BottomBounds))
+            }
+            if( !rocks.Scored && plane.X > rocks.X + rocks.Width)
+            {
+                score++;
+                ScoreLabel.Text = $"Score: {score}";
+                rocks.Scored = true;
+            }
+            if(plane.HitBox.IntersectsWith(rocks.TopHitBox) || plane.HitBox.IntersectsWith(rocks.BottomHitBox))
+                GameOver();
+            if(plane.Y + plane.Height - 10 >= GroundTop)
                 GameOver();
         }
 

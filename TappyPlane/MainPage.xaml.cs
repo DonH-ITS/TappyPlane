@@ -1,10 +1,12 @@
+using Plugin.Maui.Audio;
+
 namespace TappyPlane
 {
     public partial class MainPage : ContentPage
     {
         private const double BoardWidth = 350;
         private const double GroundTop = 529;
-
+        private IAudioPlayer? flapSound, hitSound, scoreSound;
         private Plane plane;
         private RockPair rocks;
         private IDispatcherTimer gameTimer;
@@ -44,6 +46,7 @@ namespace TappyPlane
             }
             if( !rocks.Scored && plane.X > rocks.X + rocks.Width)
             {
+                scoreSound?.Play();
                 score++;
                 ScoreLabel.Text = $"Score: {score}";
                 rocks.Scored = true;
@@ -59,30 +62,38 @@ namespace TappyPlane
             if (!isGameRunning)
                 StartGame();
             else if (!isGameOver)
+            {
+                flapSound?.Play();
                 plane.Flap();
+            }
         }
 
         private void StartGame() {
             // Start the timer so the game begins.
+            RestartGame();
             gameTimer?.Start();
             MessageLabel.IsVisible = false;
-            score = 0;
-            ScoreLabel.Text = $"Score: {score}";
             isGameRunning = true;
             isGameOver = false;
         }
 
-        private void GameOver() {
+        private async Task GameOver() {
             // Stop the game and show the game over message.
+            hitSound?.Play();
             gameTimer?.Stop();
             MessageLabel.Text = "Game Over! Tap to restart.";
             MessageLabel.IsVisible = true;
             isGameOver = true;
-         //   isGameRunning = false;
+            await Task.Delay(1000);
+            isGameRunning = false;
         }
 
         private void RestartGame() {
             // Reset everything ready for another game.
+            rocks.Reset(BoardWidth);
+            plane.Reset();
+            score = 0;
+            ScoreLabel.Text = $"Score: {score}";
         }
 
         // Moves the plane's image to where the plane is.
@@ -99,6 +110,19 @@ namespace TappyPlane
         protected override void OnDisappearing() {
             base.OnDisappearing();
             gameTimer?.Stop();
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            if (flapSound == null)
+            {
+                await Task.Delay(50);
+                flapSound = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("flap.mp3"));
+                hitSound = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("hit.mp3"));
+                scoreSound = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("score.mp3"));
+            }
+
         }
     }
 }

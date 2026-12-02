@@ -36,6 +36,12 @@ namespace TappyPlane
             // Game logic will be added here.
             plane.Update();
             UpdatePlaneVisual();
+            rocks.Update();
+            UpdateRockVisuals();
+            if (rocks.IsOffScreen())
+                rocks.Reset(BoardWidth);
+            if(plane.Bounds.IntersectsWith(rocks.TopBounds) || plane.Bounds.IntersectsWith(rocks.BottomBounds))
+                GameOver();
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e) {
@@ -58,6 +64,11 @@ namespace TappyPlane
 
         private void GameOver() {
             // Stop the game and show the game over message.
+            gameTimer?.Stop();
+            MessageLabel.Text = "Game Over! Tap to restart.";
+            MessageLabel.IsVisible = true;
+            isGameOver = true;
+         //   isGameRunning = false;
         }
 
         private void RestartGame() {

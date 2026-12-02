@@ -34,6 +34,12 @@ namespace TappyPlane
             get { return new Rect(X, Y, Width, Height); }
         }
 
+        public Rect HitBox
+        {
+            get { return new Rect(X + 10, Y + 10, Width - 20, Height - 20); }
+        }
+
+
         // Makes the plane jump upwards.
         public void Flap() {
             Velocity = flapStrength;
@@ -43,6 +49,11 @@ namespace TappyPlane
         public void Update() {
             Velocity += gravity; 
             Y += Velocity;
+           /* if(Y < 0)
+                Y = 0;
+            else if(Y > 529)
+                Y = 529;*/
+            Y = Math.Clamp(Y, 0, 529);
         }
 
         // Puts the plane back at its starting position.

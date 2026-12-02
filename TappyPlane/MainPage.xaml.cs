@@ -15,6 +15,8 @@ namespace TappyPlane
         private bool isGameRunning = false;
         private bool isGameOver = false;
         private DateTime gameOverTime;
+        private double groundOffset = 0;
+        private double backOffset = 0;
 
         public MainPage() {
             InitializeComponent();
@@ -40,6 +42,18 @@ namespace TappyPlane
             UpdatePlaneVisual();
             rocks.Update();
             UpdateRockVisuals();
+
+            groundOffset -= rocks.Speed;
+            if(groundOffset < -350)
+                groundOffset += 350;
+            Ground1.TranslationX = groundOffset;
+            Ground2.TranslationX = groundOffset;
+            backOffset -= rocks.Speed / 2;
+            if (backOffset < -350)
+                backOffset += 350;
+            Background1.TranslationX = backOffset;
+            Background2.TranslationX = backOffset + 350;
+
             if (rocks.IsOffScreen())
             {
                 rocks.Reset(BoardWidth);

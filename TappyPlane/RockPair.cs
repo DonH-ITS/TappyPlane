@@ -13,7 +13,7 @@ namespace TappyPlane
     /*   public BoxView TopVisual { get; private set; }
         public BoxView BottomVisual { get; private set; }*/
 
-        private double speed = 3;
+        public double Speed { get; private set; } = 3;
         private Random random = new Random();
 
         public RockPair(double x) {
@@ -75,7 +75,7 @@ namespace TappyPlane
 
         // Moves the rocks to the left. Should be called every frame.
         public void Update() {
-            X -= speed;
+            X -= Speed;
         }
 
         // Moves the rocks back to the right hand side at position x, picks a new

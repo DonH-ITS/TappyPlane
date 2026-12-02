@@ -54,6 +54,7 @@ namespace TappyPlane
             else if(Y > 529)
                 Y = 529;*/
             Y = Math.Clamp(Y, 0, 529);
+            Visual.Rotation = Math.Clamp(Velocity * 4, -30, 70);
         }
 
         // Puts the plane back at its starting position.

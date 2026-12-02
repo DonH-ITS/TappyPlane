@@ -5,7 +5,7 @@ namespace TappyPlane
         private const double BoardWidth = 350;
         private const double GroundTop = 529;
 
-        private Plane plane;
+        private Plane plan;
         private RockPair rocks;
         private IDispatcherTimer gameTimer;
 

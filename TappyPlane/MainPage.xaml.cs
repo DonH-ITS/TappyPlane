@@ -39,7 +39,16 @@ namespace TappyPlane
             if (rocks.IsOffScreen())
             {
                 rocks.Reset(BoardWidth);
+                
             }
+            if(!rocks.Scored && plane.X > rocks.X + rocks.Width-4)
+            {
+                score++;
+                ScoreLabel.Text = $"Score: {score}";
+                rocks.Scored = true;
+            }
+            plane.Update();
+            UpdatePlaneVisual();
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e) {
@@ -56,6 +65,8 @@ namespace TappyPlane
             // Start the timer so the game begins.
             gameTimer?.Start();
             MessageLabel.IsVisible = false;
+            isGameRunning = true;
+            isGameOver = false;
         }
 
         private void GameOver() {

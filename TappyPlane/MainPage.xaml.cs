@@ -1,9 +1,11 @@
+using Plugin.Maui.Audio;
 namespace TappyPlane
 {
     public partial class MainPage : ContentPage
     {
         private const double BoardWidth = 350;
         private const double GroundTop = 529;
+        private IAudioPlayer? flapSound, hitSound, scoreSound;
 
         private Plane plane;
         private RockPair rocks;
@@ -12,9 +14,8 @@ namespace TappyPlane
         private int score = 0;
         private bool isGameRunning = false;
         private bool isGameOver = false;
+        private double groundOffset = 0;
        
-
-
         public MainPage() {
             InitializeComponent();
 
@@ -31,6 +32,7 @@ namespace TappyPlane
             gameTimer = Dispatcher.CreateTimer();
             gameTimer.Interval = TimeSpan.FromMilliseconds(20);
             gameTimer.Tick += GameTimer_Tick;
+
         }
 
         private void GameTimer_Tick(object sender, EventArgs e) {
@@ -39,7 +41,14 @@ namespace TappyPlane
             UpdatePlaneVisual();
             rocks.Update();
             UpdateRockVisuals();
-            if(rocks.IsOffScreen())
+            groundOffset -= rocks.Speed;
+            if(groundOffset < -BoardWidth)
+            {
+                groundOffset += BoardWidth;
+            }
+            Ground1.TranslationX = groundOffset;
+            Ground2.TranslationX = groundOffset;
+            if (rocks.IsOffScreen())
             {
                 rocks.Reset(BoardWidth);
             }
@@ -53,6 +62,7 @@ namespace TappyPlane
             }
             else if(!rocks.Scored && plane.X > rocks.X + rocks.Width)
             {
+                scoreSound?.Play();
                 score++;
                 ScoreLabel.Text = "Score: " + score.ToString();
                 rocks.Scored = true;
@@ -67,6 +77,7 @@ namespace TappyPlane
             }
             else if (!isGameOver)
             {
+                flapSound?.Play();
                 plane.Flap();
             }
         }
@@ -77,10 +88,12 @@ namespace TappyPlane
             gameTimer?.Start();
             isGameRunning = true;
             MessageLabel.IsVisible = false;
+            plane.Flap();
         }
 
         private async Task GameOver() {
             // Stop the game and show the game over message.
+            hitSound?.Play();
             gameTimer?.Stop();
             isGameOver = true;
             MessageLabel.Text = "Game Over!\nTap to restart";
@@ -114,6 +127,19 @@ namespace TappyPlane
         protected override void OnDisappearing() {
             base.OnDisappearing();
             gameTimer?.Stop();
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            if (flapSound == null)
+            {
+                await Task.Delay(50);
+                flapSound = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("flap.mp3"));
+                hitSound = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("hit.mp3"));
+                scoreSound = AudioManager.Current.CreatePlayer(await FileSystem.OpenAppPackageFileAsync("score.mp3"));
+            }
+
         }
     }
 }

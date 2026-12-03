@@ -15,6 +15,10 @@ namespace TappyPlane
         public BoxView BottomVisual { get; private set; }*/
 
         private double speed = 3;
+        public double Speed
+        {
+            get { return speed; }
+        }
         private Random random = new Random();
 
         public RockPair(double x) {

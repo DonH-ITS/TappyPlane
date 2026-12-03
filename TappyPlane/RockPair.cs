@@ -65,6 +65,17 @@ namespace TappyPlane
             get { return new Rect(X, GapTop + GapSize, Width, RockHeight); }
         }
 
+        public Rect TopHitBox
+        {
+            get { return new Rect(X + 15, GapTop - RockHeight, Width - 30, RockHeight - 20); }
+        }
+
+        public Rect BottomHitBox
+        {
+            get { return new Rect(X + 15, GapTop + GapSize + 20, Width - 30, RockHeight - 20); }
+        }
+
+
         // Moves the rocks to the left. Should be called every frame.
         public void Update() {
             X -= speed;
@@ -76,6 +87,7 @@ namespace TappyPlane
         public void Reset(double x) {
             X = x;
             GapTop = random.Next(90, 280);
+            Scored = false;
         }
 
         // Checks if the rocks have completely left the board on the left.

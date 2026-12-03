@@ -35,7 +35,7 @@ namespace TappyPlane
                 HeightRequest = RockHeight,
                 InputTransparent = true
             };
-            /*TopVisual = new BoxView
+       /*     TopVisual = new BoxView
             {
                 Color = Colors.Green,
                 WidthRequest = Width,
@@ -61,6 +61,16 @@ namespace TappyPlane
         public Rect BottomBounds
         {
             get { return new Rect(X, GapTop + GapSize, Width, RockHeight); }
+        }
+
+        public Rect TopHitBox
+        {
+            get { return new Rect(X + 15, GapTop - RockHeight, Width - 30, RockHeight - 20); }
+        }
+
+        public Rect BottomHitBox
+        {
+            get { return new Rect(X + 15, GapTop + GapSize + 20, Width - 30, RockHeight - 20); }
         }
 
         // Moves the rocks to the left. Should be called every frame.

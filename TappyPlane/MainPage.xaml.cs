@@ -13,7 +13,6 @@ namespace TappyPlane
         private bool isGameRunning = false;
         private bool isGameOver = false;
         private DateTime gameOverTime;
-        private bool smallChange = false;
 
         public MainPage() {
             InitializeComponent();
@@ -35,14 +34,28 @@ namespace TappyPlane
 
         private void GameTimer_Tick(object sender, EventArgs e) {
             // Game logic will be added here.
+            rocks.Update();
+            UpdateRockVisuals();
+            if (rocks.IsOffScreen())
+            {
+                rocks.Reset(BoardWidth);
+            }
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e) {
             // Start the game, flap, or restart after a game over.
+            if (!isGameRunning) {
+                StartGame();
+            } 
+            else if (!isGameOver) {
+                plane.Flap();
+            }
         }
 
         private void StartGame() {
             // Start the timer so the game begins.
+            gameTimer?.Start();
+            MessageLabel.IsVisible = false;
         }
 
         private void GameOver() {

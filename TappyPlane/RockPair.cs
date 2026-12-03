@@ -66,14 +66,15 @@ namespace TappyPlane
 
         // Moves the rocks to the left. Should be called every frame.
         public void Update() {
-
+            X -= speed;
         }
 
         // Moves the rocks back to the right hand side at position x, picks a new
         // random height for the gap, and marks them as not yet scored.
         // (A GapTop between 90 and 280 keeps the rocks reaching the ceiling and the ground.)
         public void Reset(double x) {
-
+            X = x;
+            GapTop = random.Next(90, 280);
         }
 
         // Checks if the rocks have completely left the board on the left.

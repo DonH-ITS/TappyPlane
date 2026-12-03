@@ -12,7 +12,8 @@ namespace TappyPlane
         private int score = 0;
         private bool isGameRunning = false;
         private bool isGameOver = false;
-        private DateTime gameOverTime;
+       
+
 
         public MainPage() {
             InitializeComponent();
@@ -34,14 +35,27 @@ namespace TappyPlane
 
         private void GameTimer_Tick(object sender, EventArgs e) {
             // Game logic will be added here.
+            plane.Update();
+            UpdatePlaneVisual();
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e) {
             // Start the game, flap, or restart after a game over.
+            if(!isGameRunning)
+            {
+                StartGame();
+            }
+            else if (!isGameOver)
+            {
+                plane.Flap();
+            }
         }
 
         private void StartGame() {
             // Start the timer so the game begins.
+            gameTimer?.Start();
+            isGameRunning = true;
+            MessageLabel.IsVisible = false;
         }
 
         private void GameOver() {

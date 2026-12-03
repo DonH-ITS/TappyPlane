@@ -10,13 +10,15 @@ namespace TappyPlane
         public bool Scored { get; set; } = false;
         public Image TopVisual { get; private set; }
         public Image BottomVisual { get; private set; }
+       /*public BoxView TopVisual { get; private set; }
+        public BoxView BottomVisual { get; private set; }*/
 
         private double speed = 3;
         private Random random = new Random();
 
         public RockPair(double x) {
             X = x;
-
+            
             TopVisual = new Image
             {
                 Source = "rock_down.png",
@@ -33,6 +35,21 @@ namespace TappyPlane
                 HeightRequest = RockHeight,
                 InputTransparent = true
             };
+            /*
+            TopVisual = new BoxView
+            {
+                Color = Colors.Green,
+                WidthRequest = Width,
+                HeightRequest = RockHeight,
+                InputTransparent = true
+            };
+            BottomVisual = new BoxView
+            {
+                Color = Colors.Red,
+                WidthRequest = Width,
+                HeightRequest = RockHeight,
+                InputTransparent = true
+            };*/
         }
 
         // The top rock hangs down from above the gap (it may start above the board).

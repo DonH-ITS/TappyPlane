@@ -47,6 +47,10 @@ namespace TappyPlane
             {
                 GameOver();
             }
+            if(plane.Bounds.IntersectsWith(rocks.TopBounds) || plane.Bounds.IntersectsWith(rocks.BottomBounds))
+            {
+                GameOver();
+            }
         }
 
         private void GameArea_Tapped(object sender, TappedEventArgs e) {
@@ -63,22 +67,31 @@ namespace TappyPlane
 
         private void StartGame() {
             // Start the timer so the game begins.
+            RestartGame();
             gameTimer?.Start();
             isGameRunning = true;
             MessageLabel.IsVisible = false;
         }
 
-        private void GameOver() {
+        private async Task GameOver() {
             // Stop the game and show the game over message.
             gameTimer?.Stop();
-            isGameRunning = false;
             isGameOver = true;
-            MessageLabel.Text = "Game Over!";
+            MessageLabel.Text = "Game Over!\nTap to restart";
             MessageLabel.IsVisible = true;
+            await Task.Delay(1000);
+            isGameRunning = false;
         }
 
         private void RestartGame() {
             // Reset everything ready for another game.
+            isGameOver = false;
+            score = 0;
+            ScoreLabel.Text = "Score: " + score.ToString();
+            plane.Reset();
+            rocks.Reset(BoardWidth);
+            UpdatePlaneVisual();
+            UpdateRockVisuals();
         }
 
         // Moves the plane's image to where the plane is.

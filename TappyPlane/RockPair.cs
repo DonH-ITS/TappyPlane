@@ -8,6 +8,7 @@ namespace TappyPlane
         public double Width { get; private set; } = 90;
         public double RockHeight { get; private set; } = 280;
         public bool Scored { get; set; } = false;
+        
         public Image TopVisual { get; private set; }
         public Image BottomVisual { get; private set; }
        /*public BoxView TopVisual { get; private set; }

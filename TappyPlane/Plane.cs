@@ -45,10 +45,12 @@ namespace TappyPlane
         }
 
         // Applies gravity and moves the plane. Should be called every frame.
-        public void Update() {
+        public void Update()
+        {
             Velocity += gravity;
             Y += Velocity;
             Y = Math.Clamp(Y, 0, 550);
+            Visual.Rotation = Math.Clamp(Velocity * 4, -40, 70);
         }
 
         // Puts the plane back at its starting position.

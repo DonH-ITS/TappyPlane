@@ -13,6 +13,7 @@ namespace TappyPlane
         private bool isGameRunning = false;
         private bool isGameOver = false;
         private DateTime gameOverTime;
+        private bool smallChange = false;
 
         public MainPage() {
             InitializeComponent();

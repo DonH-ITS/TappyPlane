@@ -72,22 +72,29 @@ namespace TappyPlane
 
         private void StartGame() {
             // Start the timer so the game begins.
+            RestartGame();
             gameTimer?.Start();
             MessageLabel.IsVisible = false;
             isGameRunning = true;
             isGameOver = false;
         }
 
-        private void GameOver() {
+        private async Task GameOver() {
             // Stop the game and show the game over message.
             gameTimer?.Stop();
             isGameOver = true;
             MessageLabel.Text = $"Game Over! Score: {score}\nTap to restart";
             MessageLabel.IsVisible = true;
+            await Task.Delay(1000); // Wait a second before allowing restart
+            isGameRunning = false;
         }
 
         private void RestartGame() {
             // Reset everything ready for another game.
+            score = 0;
+            ScoreLabel.Text = $"Score: {score}";
+            plane.Reset();
+            rocks.Reset(BoardWidth);
         }
 
         // Moves the plane's image to where the plane is.
